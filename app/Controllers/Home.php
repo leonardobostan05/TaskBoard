@@ -2,13 +2,19 @@
 
 namespace App\Controllers;
 
+use App\Models\TasksModel;
+
 class Home extends BaseController
 {
     public function index()
     {
+        $tasksModel = new TasksModel();
+        $data['tasks'] = $tasksModel->getTasks();
+        $data['aktiv'] = 'tasks';
+
         echo view('templates/header');
-        echo view('templates/menu', ['aktiv' => 'tasks']);
-        echo view('startseite');
+        echo view('templates/menu', $data);
+        echo view('startseite', $data);
         echo view('templates/footer');
     }
 
